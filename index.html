@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>スライドパズルゲーム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 スライドパズルゲーム</h1>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('game')">ゲーム</button>
+            <button class="tab-btn" onclick="switchTab('ranking')">ランキング</button>
+        </div>
+
+        <!-- ゲームタブ -->
+        <div id="game-tab" class="tab-content active">
+            <div class="info-panel">
+                <div class="info-item">
+                    <span class="label">移動数:</span>
+                    <span id="moves">0</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">時間:</span>
+                    <span id="timer">0</span>秒
+                </div>
+                <div class="info-item">
+                    <span class="label">難易度:</span>
+                    <select id="difficulty" onchange="changeDifficulty()">
+                        <option value="easy">寧簡 (3x3)</option>
+                        <option value="medium" selected>普通 (4x4)</option>
+                        <option value="hard">難しい (5x5)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="puzzle" class="puzzle"></div>
+
+            <div class="button-panel">
+                <button onclick="newGame()" class="btn btn-primary">新しいゲーム</button>
+                <button onclick="shufflePuzzle()" class="btn btn-secondary">シャッフル</button>
+                <button onclick="resetGame()" class="btn btn-secondary">リセット</button>
+            </div>
+
+            <div id="message" class="message"></div>
+        </div>
+
+        <!-- ランキングタブ -->
+        <div id="ranking-tab" class="tab-content">
+            <div class="ranking-container">
+                <div class="ranking-section">
+                    <h2>🥇 3x3 ランキング</h2>
+                    <div id="ranking-easy" class="ranking-list"></div>
+                </div>
+                <div class="ranking-section">
+                    <h2>🥈 4x4 ランキング</h2>
+                    <div id="ranking-medium" class="ranking-list"></div>
+                </div>
+                <div class="ranking-section">
+                    <h2>🥉 5x5 ランキング</h2>
+                    <div id="ranking-hard" class="ranking-list"></div>
+                </div>
+            </div>
+            <div class="ranking-button-panel">
+                <button onclick="clearAllRankings()" class="btn btn-danger">ランキングをクリア</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
